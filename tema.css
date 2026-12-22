@@ -1,18 +1,39 @@
 /* ASPECTE: canvia només este fitxer */
-@import url('https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Alegreya+Sans:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
 :root{
-  /* Tipografia */
-  --lletra-titols: "Alegreya", serif;
-  --lletra-text: "Alegreya Sans", sans-serif;
-  --mida-titol: 2.6rem;
-  /* Alineat: left, center o right */
-  --alineat: center;
-  /* Forma */
-  --cantons: .8rem;
-  /* Colors */
-  --bg:#e8eef4; --card:#fff; --ink:#17283d; --line:#1f5f99; --damunt:#fff; --ok:#24784a; --no:#b3362f;
+  --lletra-titols: "Inter", sans-serif;
+  --lletra-text: "Inter", sans-serif;
+  --mida-titol: 2rem;
+  --alineat: center; /* left, center o right */
+  --cantons: .5rem;
+  --vora: 1px;
+  --bg:#fafafa; --card:#fff; --ink:#222; --suau:#d8d8d8; --line:#2f6feb; --damunt:#fff; --ok:#2e8b57; --no:#c8453c;
 }
-/* Colors en mode fosc */
 @media (prefers-color-scheme:dark){
-  :root{--bg:#101a27; --card:#1c2a3d; --ink:#e8eef6; --line:#6fb0ea; --damunt:#101a27; --ok:#6fd19a; --no:#ff8b80; color-scheme:dark}
+  :root{--bg:#161616; --card:#222; --ink:#eee; --suau:#444; --line:#7aa7ff; --damunt:#111; --ok:#6fd19a; --no:#ff8b80; color-scheme:dark}
 }
+
+/* Títols */
+html body h1{font-weight:600}
+html body h2{font-weight:400; font-size:1rem; border:0; padding:0}
+
+/* Botons i opcions de línia fina */
+html body label span, html body button{border:var(--vora) solid var(--suau); background:var(--card); color:var(--ink); font-weight:400; box-shadow:0 1px 3px #0000000d}
+html body label span:hover, html body button:hover{border-color:var(--line)}
+html body label input:checked+span{border-color:var(--line); background:var(--card); color:var(--line); box-shadow:0 0 0 1px var(--line)}
+html body button{font-size:1rem; padding:.6rem 1.4rem}
+
+/* Targetes i línia del temps */
+html body .card{border:var(--vora) solid var(--suau); box-shadow:0 2px 8px #00000012}
+html body #hand .card{border:var(--vora) solid var(--line)}
+html body .card.ok{border-bottom:3px solid var(--ok)}
+html body .card.no{border-bottom:3px solid var(--no)}
+html body .card.hide{border-bottom:var(--vora) solid var(--suau)}
+html body #tl{border-bottom:var(--vora) solid var(--suau)}
+html body .year{font-weight:600; font-size:1.25rem}
+
+/* Capçalera i peu */
+header, footer{padding:.8rem 1rem; text-align:var(--alineat); font-size:.9rem}
+footer{margin-top:2.5rem; opacity:.7}
+header img, footer img{max-width:100%; max-height:4rem}
+header a, footer a{color:var(--line)}
