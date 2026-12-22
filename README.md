@@ -1,6 +1,7 @@
 # Abans o després?
 
 Joc per a ordenar fets en una línia del temps, inspirat en [Wikitrivia](https://github.com/tom-james-watson/wikitrivia). Funciona sense instal·lar res.
+
 https://jmtxnews.github.io/linia-del-temps/
 
 ## Fes-te’l teu
