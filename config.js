@@ -9,29 +9,23 @@ const CONFIG = {
   peu: "Fet per a l’aula",
   titol: "Abans o després?",
   subtitol: "Ordena els fets en la línia del temps",
-  apartatTipus: "Com vols jugar?",
-  apartatModalitat: "Tria una modalitat",
-  apartatNivell: "Nivell de dificultat",
-  boto: "Comença la partida",
-  tornar: "Canvia la partida",
-  tipus: [
-    {id:"lliure", nom:"Joc lliure", text:"Fets de tot tipus"},
-    {id:"diari", nom:"Preguntes diàries", text:"Un repte nou cada dia"},
-    {id:"modalitat", nom:"Modalitats", text:"Tu tries el tema"}
-  ],
+  // Codi de Google Analytics 4 ("G-XXXXXXXXXX"). Buit = sense analítica.
+  analitica: "",
+  avis: "Fem servir Google Analytics per a saber com s’usa el joc. Acceptes les galetes?",
+  accepta: "Accepta", rebutja: "Rebutja",
+  diari: "Joc diari", lliure: "Joc lliure",
+  comenca: "Comença", enrere: "Enrere",
+  apartatModalitat: "Tria les preguntes",
+  apartatNivell: "Dificultat",
+  tornar: "Portada",
+  compartir: "Comparteix el resultat", copiat: "Resultat copiat",
+  diariTargetes: 8,
   modalitats: [
-    {id:"historia", nom:"Història"},
-    {id:"art", nom:"Art"},
-    {id:"invents", nom:"Invents"},
-    {id:"musica", nom:"Música"},
-    {id:"cinema", nom:"Cinema"},
-    {id:"esport", nom:"Esport"}
+    {id:"totes", nom:"Totes"},
+    {id:"historia", nom:"Història"}, {id:"art", nom:"Art"}, {id:"invents", nom:"Invents"},
+    {id:"musica", nom:"Música"}, {id:"cinema", nom:"Cinema"}, {id:"esport", nom:"Esport"}
   ],
-  nivells: [
-    {id:"facil", nom:"Fàcil"},
-    {id:"mitja", nom:"Mitjà"},
-    {id:"dificil", nom:"Difícil"}
-  ]
+  nivells: [{id:"facil", nom:"Fàcil"}, {id:"mitja", nom:"Mitjà"}, {id:"dificil", nom:"Difícil"}]
 };
 
 // Pinta la capçalera i el peu en totes les pàgines

@@ -3,50 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abans o després?</title>
-<link rel="stylesheet" href="tema.css">
 <style>
-body{margin:0;padding:1.5rem 1rem;background:var(--bg);color:var(--ink);font:1.1rem/1.35 var(--lletra-text);text-align:var(--alineat)}
-main{max-width:36rem;margin:auto}
-h1{font:800 var(--mida-titol)/1.1 var(--lletra-titols);margin:0}
-h2{font:500 1.35rem var(--lletra-titols);margin:1.8rem 0 .5rem;border-bottom:4px solid var(--line);padding-bottom:.3rem}
-fieldset{border:0;padding:0;margin:0}
-label{display:inline-block;vertical-align:top;margin:.25rem;position:relative}
+body{margin:0;padding:2rem 1rem 6rem;background:var(--bg);color:var(--ink);font:1.1rem/1.4 var(--lletra-text);text-align:var(--alineat)}
+main{max-width:34rem;margin:auto}
+h1{font:600 var(--mida-titol)/1.1 var(--lletra-titols)}
+button,label span{font-family:var(--lletra-text);border-radius:var(--cantons);cursor:pointer}
+button{margin:.3rem}
+label{display:inline-block;position:relative;margin:.25rem}
 input{position:absolute;opacity:0}
-label span{display:block;width:8.5rem;box-sizing:border-box;padding:.8rem .5rem;background:var(--card);border:3px solid transparent;border-radius:var(--cantons);cursor:pointer;text-align:center}
-label b,label small{display:block}
-label i{font-style:normal;font-size:1.8rem}
-input:checked+span{border-color:var(--line);background:var(--line);color:var(--damunt)}
-input:focus-visible+span{outline:3px solid var(--ink)}
-button{margin-top:2rem;font:700 1.25rem var(--lletra-text);padding:.8rem 2rem;border:0;border-radius:var(--cantons);background:var(--line);color:var(--damunt);cursor:pointer}
+label span{display:block;padding:.5rem 1rem}
+input:focus-visible+span{outline:2px solid var(--line)}
+a{color:var(--line)}
 </style>
+<link rel="stylesheet" href="tema.css">
 </head>
 <body>
 <main>
 <h1 id="titol"></h1>
-<p id="subtitol"></p>
-<form id="f">
-<fieldset><h2 id="apartatTipus"></h2><div id="tipus"></div></fieldset>
-<fieldset id="blocModalitat" hidden><h2 id="apartatModalitat"></h2><div id="modalitat"></div></fieldset>
-<fieldset><h2 id="apartatNivell"></h2><div id="nivell"></div></fieldset>
-<button id="boto"></button>
-</form>
+<section id="portada">
+  <p id="subtitol"></p>
+  <button data-va="diari" id="diari"></button>
+  <button data-va="lliure" id="lliure"></button>
+</section>
+<section id="pantalla-diari" hidden>
+  <p id="data"></p>
+  <button id="comenca"></button>
+</section>
+<section id="pantalla-lliure" hidden>
+  <h2 id="apartatModalitat"></h2><div id="modalitat"></div>
+  <h2 id="apartatNivell"></h2><div id="nivell"></div>
+  <p><button id="comenca2"></button></p>
+</section>
+<p><a href="#" id="enrere" hidden></a></p>
 </main>
 <script src="config.js"></script>
+<script src="analitica.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-for(const k of ['titol','subtitol','apartatTipus','apartatModalitat','apartatNivell','boto']) $(k).textContent = CONFIG[k];
-document.title = CONFIG.titol;
-for(const [nom, llista] of [['tipus', CONFIG.tipus], ['modalitat', CONFIG.modalitats], ['nivell', CONFIG.nivells]]){
-  $(nom).innerHTML = llista.map((o, i) => `<label><input type="radio" name="${nom}" value="${o.id}" ${i ? '' : 'checked'}><span>${o.icona ? `<i>${o.icona}</i>` : ''}<b>${o.nom}</b>${o.text ? `<small>${o.text}</small>` : ''}</span></label>`).join('');
+for(const k of ['titol','subtitol','diari','lliure','comenca','apartatModalitat','apartatNivell','enrere']) $(k).textContent = CONFIG[k];
+$('comenca2').textContent = CONFIG.comenca;
+$('data').textContent = new Intl.DateTimeFormat('ca', {dateStyle:'full', timeZone:'Europe/Madrid'}).format(new Date());
+for(const [nom, llista] of [['modalitat', CONFIG.modalitats], ['nivell', CONFIG.nivells]])
+  $(nom).innerHTML = llista.map((o, i) => `<label><input type="radio" name="${nom}" value="${o.id}" ${i ? '' : 'checked'}><span>${o.nom}</span></label>`).join('');
+function mostra(){
+  const v = location.hash.slice(1);
+  $('portada').hidden = v === 'diari' || v === 'lliure';
+  $('pantalla-diari').hidden = v !== 'diari';
+  $('pantalla-lliure').hidden = v !== 'lliure';
+  $('enrere').hidden = !$('portada').hidden;
 }
-$('f').onchange = () => { $('blocModalitat').hidden = $('f').elements.tipus.value !== 'modalitat'; };
-$('f').onsubmit = e => {
-  e.preventDefault();
-  const d = new FormData($('f'));
-  if(d.get('tipus') !== 'modalitat') d.delete('modalitat');
-  location.href = 'joc.html?' + new URLSearchParams(d);
-};
+document.querySelectorAll('[data-va]').forEach(b => b.onclick = () => location.hash = b.dataset.va);
+addEventListener('hashchange', mostra);
+mostra();
+const tria = n => document.querySelector(`input[name=${n}]:checked`).value;
+$('comenca').onclick = () => location.href = 'joc.html?tipus=diari';
+$('comenca2').onclick = () => location.href = 'joc.html?' + new URLSearchParams({tipus:'lliure', modalitat:tria('modalitat'), nivell:tria('nivell')});
 </script>
 </body>
 </html>
