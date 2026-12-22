@@ -50,6 +50,12 @@ const cards = () => [...tl.querySelectorAll('.card')];
 function card(f, shown){
   const c = document.createElement('div');
   c.className = 'card ' + (shown ? f.res || '' : '');
+  const cat = daily && CONFIG.modalitats.find(m => m.id === f.c);
+  if(cat){
+    const k = document.createElement('small'); k.textContent = cat.nom;
+    k.style.cssText = 'color:var(--line);border:1px solid;border-radius:1rem;padding:0 .5rem';
+    c.append(k);
+  }
   const t = document.createElement('span'); t.textContent = f.t; c.append(t);
   if(shown){
     const y = document.createElement('span'); y.className = 'year'; y.textContent = year(f.y); c.append(y);
