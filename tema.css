@@ -1,7 +1,7 @@
 /* ASPECTE: canvia només este fitxer */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
 :root{
-  --lletra-titols: "Ribeye", sans-serif;
+  --lletra-titols: "Inter", sans-serif;
   --lletra-text: "Inter", sans-serif;
   --mida-titol: 2rem;
   --alineat: center; /* left, center o right */
