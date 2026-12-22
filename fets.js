@@ -179,7 +179,6 @@ const FETS = `-10000 | Revolució neolítica | Revolució neolítica | historia 
 2023 | Terratrèmols de Turquia i Síria | Terratrèmols de Turquia i Síria de 2023 | historia | mitja
 2023 | Inici de la guerra Israel-Hamàs | Guerra Israel-Hamàs | historia | facil
 2024 | Suècia entra a l'OTAN | Adhesió de Suècia a l'OTAN | historia | mitja
-
 -30000 | Pintures de la cova de Chauvet | Cova de Chauvet | art | dificil
 -17000 | Pintures de Lascaux | Coves de Lascaux | art | facil
 -15000 | Pintures d'Altamira | Cova d'Altamira | art | facil
@@ -397,7 +396,6 @@ const FETS = `-10000 | Revolució neolítica | Revolució neolítica | historia 
 2021 | Inauguració de la Bourse de Commerce de París com a museu d'art contemporani | Bourse de Commerce | art | dificil
 2024 | Inauguració del Museu d'Art Modern de Varsòvia | Museu d'Art Modern de Varsòvia | art | dificil
 2025 | Inauguració del Museu d'Art de la Fundació Cartier a París | Fundació Cartier per a l'Art Contemporani | art | dificil
-
 -3500 | Roda de terrisser | Roda de terrisser | invents | facil
 -3000 | Àbac | Àbac | invents | mitja
 -3000 | Papir | Papir | invents | facil
@@ -598,7 +596,6 @@ const FETS = `-10000 | Revolució neolítica | Revolució neolítica | historia 
 2021 | Telescopi espacial James Webb | Telescopi espacial James Webb | invents | mitja
 2022 | ChatGPT | ChatGPT | invents | facil
 2023 | Ordinadors amb xips Apple M3 | Apple M3 | invents | mitja
-
 1878 | Estudi del moviment d'un cavall | El cavall en moviment | cinema | dificil
 1888 | Escena del jardí de Roundhay | Escena del jardí de Roundhay | cinema | dificil
 1891 | Presentació del kinetoscopi | Kinetoscopi | cinema | mitja
@@ -813,7 +810,6 @@ const FETS = `-10000 | Revolució neolítica | Revolució neolítica | historia 
 2023 | Oppenheimer | Oppenheimer (pel·lícula) | cinema | facil
 2023 | Barbie | Barbie (pel·lícula) | cinema | facil
 2024 | Anora | Anora | cinema | mitja
-
 -776 | Primeres Olimpíades documentades | Jocs Olímpics antics | esport | facil
 -648 | El pancraci entra als Jocs Olímpics | Pancraci | esport | dificil
 -582 | Inici dels Jocs Ístmics | Jocs Ístmics | esport | dificil
@@ -1002,7 +998,6 @@ const FETS = `-10000 | Revolució neolítica | Revolució neolítica | historia 
 2024 | Jocs Olímpics de París | Jocs Olímpics d'estiu de 2024 | esport | facil
 2024 | Jocs Paralímpics de París | Jocs Paralímpics d'estiu de 2024 | esport | facil
 2024 | Espanya guanya l'Eurocopa masculina | Eurocopa 2024 | esport | facil
-
 1600 | Naixement de l'òpera amb Eurídice | Eurídice (òpera) | musica | dificil
 1607 | Estrena de L'Orfeo de Monteverdi | L'Orfeo | musica | mitja
 1721 | Publicació dels Concerts de Brandenburg | Concerts de Brandenburg | musica | mitja
