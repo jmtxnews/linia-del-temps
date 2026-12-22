@@ -11,6 +11,10 @@ Joc per a ordenar fets en una línia del temps, inspirat en [Wikitrivia](https:/
 
 Per a provar-lo a l’ordinador, obri `index.html` en el navegador.
 
+## Personalitza’l
+
+`config.js` conté els títols, textos, modalitats i nivells. `tema.css` conté els colors, la tipografia i l’alineat.
+
 ## Llicència
 
 MIT per al codi. Les imatges venen de la Viquipèdia i cada una té la seua llicència.

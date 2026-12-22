@@ -4,170 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abans o després?</title>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Alegreya+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tema.css">
 <style>
-:root{--bg:#e8eef4;--card:#fff;--ink:#17283d;--line:#1f5f99;--ok:#24784a;--no:#b3362f}
-@media(prefers-color-scheme:dark){:root{--bg:#101a27;--card:#1c2a3d;--ink:#e8eef6;--line:#6fb0ea;--ok:#6fd19a;--no:#ff8b80;color-scheme:dark}}
-body{margin:0;padding:1rem;background:var(--bg);color:var(--ink);font:1.05rem/1.35 "Alegreya Sans",sans-serif;text-align:center}
-h1{font:800 2rem Alegreya,serif;margin:0}
-.card{box-sizing:border-box;flex:none;width:10rem;min-height:14rem;background:var(--card);border-radius:.6rem;padding:.6rem;display:flex;flex-direction:column;gap:.5rem;align-items:center;text-align:center}
-.card img{width:100%;height:6rem;object-fit:cover;border-radius:.3rem;pointer-events:none}
-.year{font:800 1.5rem Alegreya,serif;color:var(--line);margin-top:auto}
-#hand{min-height:15rem;display:flex;justify-content:center}
-#hand .card{border:3px solid var(--line);cursor:grab;touch-action:none;user-select:none}
-#hand .card.drag{position:fixed;margin:0;z-index:2;cursor:grabbing;box-shadow:0 .8rem 2rem #0006}
-#scroll{overflow-x:auto;padding:1rem 0}
-#tl{display:flex;width:max-content;min-width:100%;justify-content:center;border-bottom:4px solid var(--line);padding-bottom:1rem}
-#tl .card+.card{border-left:1px solid var(--bg)}
-.info{display:none;font-size:.85rem;overflow:auto;max-height:12rem}
-.card.back>*{display:none}.card.back>.info{display:block}
-#tl .card{cursor:pointer}
-.card.hide .year{visibility:hidden}.card.hide{box-shadow:none}
-.gap{flex:none;width:0;transition:width .18s}
-.gap.open{width:10rem}
-.ok{box-shadow:inset 0 -6px var(--ok)}.no{box-shadow:inset 0 -6px var(--no)}
-button{font:700 1rem "Alegreya Sans",sans-serif;padding:.5rem 1rem;cursor:pointer}
+body{margin:0;padding:1.5rem 1rem;background:var(--bg);color:var(--ink);font:1.1rem/1.35 var(--lletra-text);text-align:var(--alineat)}
+main{max-width:36rem;margin:auto}
+h1{font:800 var(--mida-titol)/1.1 var(--lletra-titols);margin:0}
+h2{font:500 1.35rem var(--lletra-titols);margin:1.8rem 0 .5rem;border-bottom:4px solid var(--line);padding-bottom:.3rem}
+fieldset{border:0;padding:0;margin:0}
+label{display:inline-block;vertical-align:top;margin:.25rem;position:relative}
+input{position:absolute;opacity:0}
+label span{display:block;width:8.5rem;box-sizing:border-box;padding:.8rem .5rem;background:var(--card);border:3px solid transparent;border-radius:var(--cantons);cursor:pointer;text-align:center}
+label b,label small{display:block}
+label i{font-style:normal;font-size:1.8rem}
+input:checked+span{border-color:var(--line);background:var(--line);color:var(--damunt)}
+input:focus-visible+span{outline:3px solid var(--ink)}
+button{margin-top:2rem;font:700 1.25rem var(--lletra-text);padding:.8rem 2rem;border:0;border-radius:var(--cantons);background:var(--line);color:var(--damunt);cursor:pointer}
 </style>
 </head>
 <body>
-<h1>Abans o després?</h1>
-<p id="status" aria-live="polite"></p>
-<p>Arrossega la targeta fins al seu lloc (o usa les fletxes i Retorn).</p>
-<div id="hand"></div>
-<div id="scroll"><div id="tl"></div></div>
-<script src="fets.js"></script>
+<main>
+<h1 id="titol"></h1>
+<p id="subtitol"></p>
+<form id="f">
+<fieldset><h2 id="apartatTipus"></h2><div id="tipus"></div></fieldset>
+<fieldset id="blocModalitat" hidden><h2 id="apartatModalitat"></h2><div id="modalitat"></div></fieldset>
+<fieldset><h2 id="apartatNivell"></h2><div id="nivell"></div></fieldset>
+<button id="boto"></button>
+</form>
+</main>
+<script src="config.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const tl = $('tl'), box = $('scroll');
-let deck, line, lives, hits, current, gap = null, index = -1;
-
-const year = y => y < 0 ? -y + ' aC' : String(y);
-const cards = () => [...tl.querySelectorAll('.card')];
-
-function card(f, shown){
-  const c = document.createElement('div');
-  c.className = 'card ' + (shown ? f.res || '' : '');
-  const t = document.createElement('span'); t.textContent = f.t; c.append(t);
-  if(shown){
-    const y = document.createElement('span'); y.className = 'year'; y.textContent = year(f.y); c.append(y);
-  }
-  if(f.w) fetch('https://ca.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(f.w))
-    .then(r => r.json()).then(d => {
-      if(shown && d.extract){
-        const p = document.createElement('span'); p.className = 'info'; p.textContent = d.extract; c.append(p);
-        c.tabIndex = 0;
-        c.onclick = () => flip(c, () => c.classList.toggle('back'));
-        c.onkeydown = e => { if(e.key === 'Enter') c.onclick(); };
-      }
-      if(!d.thumbnail) return;
-      const i = new Image(); i.alt = ''; i.src = d.thumbnail.source; c.prepend(i);
-    }).catch(() => {});
-  return c;
+for(const k of ['titol','subtitol','apartatTipus','apartatModalitat','apartatNivell','boto']) $(k).textContent = CONFIG[k];
+document.title = CONFIG.titol;
+for(const [nom, llista] of [['tipus', CONFIG.tipus], ['modalitat', CONFIG.modalitats], ['nivell', CONFIG.nivells]]){
+  $(nom).innerHTML = llista.map((o, i) => `<label><input type="radio" name="${nom}" value="${o.id}" ${i ? '' : 'checked'}><span>${o.icona ? `<i>${o.icona}</i>` : ''}<b>${o.nom}</b>${o.text ? `<small>${o.text}</small>` : ''}</span></label>`).join('');
 }
-function flip(c, change){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return change();
-  const turn = a => 'perspective(40rem) rotateY(' + a + 'deg) scale(' + (a ? 1.12 : 1) + ')';
-  c.animate([{transform:turn(0)}, {transform:turn(90)}], {duration:260, easing:'ease-in'}).onfinish = () => {
-    change();
-    c.animate([{transform:turn(-90)}, {transform:turn(0)}], {duration:320, easing:'cubic-bezier(.2,1.4,.4,1)'});
-  };
-}
-function closeGap(){
-  if(gap){ const old = gap; old.classList.remove('open'); setTimeout(() => old.remove(), 200); }
-  gap = null; index = -1;
-}
-function openGap(i){
-  if(i === index) return;
-  closeGap(); index = i;
-  gap = document.createElement('div'); gap.className = 'gap';
-  tl.insertBefore(gap, cards()[i] || null);
-  gap.offsetWidth; gap.classList.add('open');
-}
-function place(){
-  const i = index;
-  const good = (i === 0 || line[i-1].y <= current.y) && (i === line.length || current.y <= line[i].y);
-  good ? hits++ : lives--;
-  current.res = good ? 'ok' : 'no';
-  const msg = (good ? 'Ben col·locada! ' : 'No anava ahí. ') + current.t + ': ' + year(current.y) + '. ';
-  let k = i;
-  if(!good){ k = line.findIndex(f => f.y > current.y); if(k < 0) k = line.length; }
-  line.splice(k, 0, current);
-  const done = current;
-  current = lives ? deck.pop() : null;
-  draw(msg);
-  const el = cards()[line.indexOf(done)];
-  el.classList.add('hide');
-  el.scrollIntoView({block:'nearest', inline:'center'});
-  flip(el, () => el.classList.remove('hide'));
-}
-function draw(msg = ''){
-  gap = null; index = -1;
-  $('status').textContent = msg + 'Encerts: ' + hits + '. Vides: ' + lives + '.';
-  tl.replaceChildren(...line.map(f => card(f, true)));
-  $('hand').replaceChildren();
-  if(current) return hand();
-  const b = document.createElement('button');
-  b.textContent = (lives ? 'Has acabat.' : 'S’han acabat les vides.') + ' Torna a jugar';
-  b.onclick = start; $('hand').append(b);
-}
-function hand(){
-  const c = card(current, false);
-  c.tabIndex = 0;
-  let dx, dy, x, y, timer;
-  const update = () => {
-    const r = box.getBoundingClientRect();
-    if(y < r.top - 60 || y > r.bottom + 60) return closeGap();
-    openGap(cards().filter(e => { const b = e.getBoundingClientRect(); return b.left + b.width / 2 < x; }).length);
-  };
-  const move = e => {
-    x = e.clientX; y = e.clientY;
-    c.style.left = x - dx + 'px'; c.style.top = y - dy + 'px';
-    update();
-  };
-  const end = e => {
-    clearInterval(timer);
-    c.onpointermove = c.onpointerup = c.onpointercancel = null;
-    if(e.type === 'pointerup' && index >= 0) return place();
-    closeGap(); c.classList.remove('drag'); c.removeAttribute('style');
-  };
-  c.onpointerdown = e => {
-    if(e.button) return;
-    e.preventDefault();
-    const b = c.getBoundingClientRect();
-    dx = e.clientX - b.left; dy = e.clientY - b.top;
-    c.setPointerCapture(e.pointerId);
-    c.style.width = b.width + 'px'; c.classList.add('drag');
-    c.onpointermove = move; c.onpointerup = c.onpointercancel = end;
-    move(e);
-    timer = setInterval(() => {
-      const step = x > innerWidth - 60 ? 12 : x < 60 ? -12 : 0;
-      if(step){ box.scrollLeft += step; update(); }
-    }, 20);
-  };
-  c.onkeydown = e => {
-    if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
-      e.preventDefault();
-      const i = index < 0 ? 0 : index + (e.key === 'ArrowLeft' ? -1 : 1);
-      openGap(Math.max(0, Math.min(line.length, i)));
-      gap.scrollIntoView({block:'nearest', inline:'center'});
-    }
-    if(e.key === 'Enter' && index >= 0) place();
-  };
-  $('hand').append(c);
-}
-function start(){
-  deck = FETS.split('\n').map(l => l.split('|').map(s => s.trim()))
-    .filter(p => /^-?\d+$/.test(p[0]) && p[1])
-    .map(p => ({y:+p[0], t:p[1], w:p[2]}));
-  for(let i = deck.length - 1; i > 0; i--){
-    const j = Math.random() * (i + 1) | 0;
-    [deck[i], deck[j]] = [deck[j], deck[i]];
-  }
-  lives = 3; hits = 0;
-  line = [deck.pop()]; current = deck.pop();
-  draw();
-}
-start();
+$('f').onchange = () => { $('blocModalitat').hidden = $('f').elements.tipus.value !== 'modalitat'; };
+$('f').onsubmit = e => {
+  e.preventDefault();
+  const d = new FormData($('f'));
+  if(d.get('tipus') !== 'modalitat') d.delete('modalitat');
+  location.href = 'joc.html?' + new URLSearchParams(d);
+};
 </script>
 </body>
 </html>

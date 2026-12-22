@@ -1,0 +1,18 @@
+/* ASPECTE: canvia només este fitxer */
+@import url('https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Alegreya+Sans:wght@400;700&display=swap');
+:root{
+  /* Tipografia */
+  --lletra-titols: "Alegreya", serif;
+  --lletra-text: "Alegreya Sans", sans-serif;
+  --mida-titol: 2.6rem;
+  /* Alineat: left, center o right */
+  --alineat: center;
+  /* Forma */
+  --cantons: .8rem;
+  /* Colors */
+  --bg:#e8eef4; --card:#fff; --ink:#17283d; --line:#1f5f99; --damunt:#fff; --ok:#24784a; --no:#b3362f;
+}
+/* Colors en mode fosc */
+@media (prefers-color-scheme:dark){
+  :root{--bg:#101a27; --card:#1c2a3d; --ink:#e8eef6; --line:#6fb0ea; --damunt:#101a27; --ok:#6fd19a; --no:#ff8b80; color-scheme:dark}
+}
