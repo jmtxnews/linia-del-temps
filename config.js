@@ -3,10 +3,10 @@ const CONFIG = {
   // Text de la pestanya del navegador
   pestanya: "Abans o després?",
   // Favicon: un emoji o el nom d’una imatge pujada al repositori ("favicon.png")
-  favicon: "⏳",
+  favicon: "",
   // Capçalera i peu: admeten HTML (enllaços, imatges). Deixa "" per a amagar-los.
   capcalera: "",
-  peu: "Fet per a l’aula",
+  peu: "Fet per A. Gisbert",
   titol: "Abans o després?",
   subtitol: "Ordena els fets en la línia del temps",
   // Codi de Google Analytics 4 ("G-XXXXXXXXXX"). Buit = sense analítica.
