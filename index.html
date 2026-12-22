@@ -19,6 +19,10 @@ h1{font:800 2rem Alegreya,serif;margin:0}
 #scroll{overflow-x:auto;padding:1rem 0}
 #tl{display:flex;width:max-content;min-width:100%;justify-content:center;border-bottom:4px solid var(--line);padding-bottom:1rem}
 #tl .card+.card{border-left:1px solid var(--bg)}
+.info{display:none;font-size:.85rem;overflow:auto;max-height:12rem}
+.card.back>*{display:none}.card.back>.info{display:block}
+#tl .card{cursor:pointer}
+.card.hide .year{visibility:hidden}.card.hide{box-shadow:none}
 .gap{flex:none;width:0;transition:width .18s}
 .gap.open{width:10rem}
 .ok{box-shadow:inset 0 -6px var(--ok)}.no{box-shadow:inset 0 -6px var(--no)}
@@ -49,10 +53,24 @@ function card(f, shown){
   }
   if(f.w) fetch('https://ca.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(f.w))
     .then(r => r.json()).then(d => {
+      if(shown && d.extract){
+        const p = document.createElement('span'); p.className = 'info'; p.textContent = d.extract; c.append(p);
+        c.tabIndex = 0;
+        c.onclick = () => flip(c, () => c.classList.toggle('back'));
+        c.onkeydown = e => { if(e.key === 'Enter') c.onclick(); };
+      }
       if(!d.thumbnail) return;
       const i = new Image(); i.alt = ''; i.src = d.thumbnail.source; c.prepend(i);
     }).catch(() => {});
   return c;
+}
+function flip(c, change){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return change();
+  const turn = a => 'perspective(40rem) rotateY(' + a + 'deg) scale(' + (a ? 1.12 : 1) + ')';
+  c.animate([{transform:turn(0)}, {transform:turn(90)}], {duration:260, easing:'ease-in'}).onfinish = () => {
+    change();
+    c.animate([{transform:turn(-90)}, {transform:turn(0)}], {duration:320, easing:'cubic-bezier(.2,1.4,.4,1)'});
+  };
 }
 function closeGap(){
   if(gap){ const old = gap; old.classList.remove('open'); setTimeout(() => old.remove(), 200); }
@@ -77,7 +95,10 @@ function place(){
   const done = current;
   current = lives ? deck.pop() : null;
   draw(msg);
-  cards()[line.indexOf(done)].scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+  const el = cards()[line.indexOf(done)];
+  el.classList.add('hide');
+  el.scrollIntoView({block:'nearest', inline:'center'});
+  flip(el, () => el.classList.remove('hide'));
 }
 function draw(msg = ''){
   gap = null; index = -1;
